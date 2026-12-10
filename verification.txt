@@ -1,0 +1,3 @@
+Exact oblique reflection jet comparisons: 54
+Exact 41-positive-flight matrix products (dimensions 1 to 4): 80
+Exact simplex interpolation monomial checks: 2502

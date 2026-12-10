@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,tikz}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={The reflection complexity of symplectic jets},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The reflection complexity of symplectic jets\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+10 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+Every symplectic \(k\)-jet fixing an oriented line in Euclidean \((d+1)\)-space is realized exactly by reflections from \(O_d(k^d)\) distinct analytic mirror patches. The reference ray follows a simple polygonal path with positive unit flights. A single explicit real-analytic symplectic germ needs \(\Omega_d(k^d)\) reflections at every sufficiently high order and has no finite smooth mirror realization. Its mixed generating function is entire. Thus the worst-case reflection count has sharp growth, even among jets tangent to the identity, while optical realizability of a germ is invisible at every fixed order. The upper bound prescribes the first-order transport at a simplex of reflection points and then interpolates the homogeneous Hamiltonian errors there. The lower bound counts the independent coefficients of a specular reflection and uses the Lindemann--Weierstrass theorem.
+
+\section{Finite-order realizability}
+An oriented line near the upward vertical axis meets the horizontal screen \(z=0\) at \((q,0)\) and has unit direction \((p,\sqrt{1-|p|^2})\), with \(q,p\in\R^d\) and \(|p|<1\). The symplectic form on this chart of line space is \(\omega=\sum_j\dd q_j\wedge\dd p_j\). A transverse specular reflection acts locally on oriented lines. Its maps preserve \(\omega\): variation of the optical path length between two transverse screens gives the outgoing momentum paired with the outgoing displacement minus the corresponding incoming term. At each intermediate impact the velocity jump is normal to the mirror and its pairing with a tangent displacement vanishes. Taking the exterior derivative gives the assertion, including for orthogonal moving screens along a broken path.
+
+Tabachnikov asks which local symplectic transformations arise from finite collections of mirrors \cite{heid}. Plakhov, Tabachnikov and Treschev explain the disparity between the numbers of variables in a generating function and in a mirror graph, and prove realization results on normal families of rays \cite{ptt}. Perline computes the Hamiltonian for an infinitesimal mirror deformation \cite{per}. Glutsyuk proves smooth density for a thin-film reflection pseudogroup \cite{glu}. Bessa and coauthors obtain a submersion onto the highest jet layer along suitably general billiard orbit segments \cite[Theorem 4.8]{bessa}. We treat exact interpolation on the entire space of rays through all jet orders up to \(k\), and ask for its cost in reflections.
+
+Fix the vertical oriented line \(\ell\). For a symplectic germ \(F\) with \(F(\ell)=\ell\), its \(k\)-jet \(j^kF\) consists of the Taylor coefficients of its coordinate map through total degree \(k\) at the origin. Define \(w_k(j^k F)\) to be the least number of transverse reflections realizing this jet on a neighborhood of \(\ell\), with positive travel distances between consecutive impacts. The number counts impacts, including any repeated visit. Mirrors are local smooth hypersurface patches. A realization is allowed to depend on \(k\). Write
+\[
+ B_d(k)=\binom{d+k+1}{d},\qquad
+ H_d(k)=\binom{2d+k+1}{2d}-\binom{2d+2}{2d}.
+\]
+Here \(B_d(k)\) counts monomials through degree \(k+1\) in \(d\) variables, and \(H_d(k)\) counts monomials of degrees \(3\) through \(k+1\) in \(2d\) variables.
+
+\begin{theorem}\label{th:width}
+Let \(d,k\geq1\). Every symplectic \(k\)-jet fixing \(\ell\) has a realization with at most \(41(B_d(k)+1)+1\) reflections at distinct real-analytic patches, with positive unit flights on the reference path. There is one explicit real-analytic symplectic germ \(F_*\), tangent to the identity at \(\ell\), such that
+\[
+             w_k(j^kF_*)\ \geq\ \left\lceil H_d(k)/B_d(k)\right\rceil
+             \qquad(k\geq1).
+\]
+In particular \(w_k(j^kF_*)\) and the worst-case width both have order \(k^d\) for fixed \(d\). No finite smooth reflection word agrees with \(F_*\) on a neighborhood of \(\ell\).
+\end{theorem}
+
+For planar lines the growth is linear. For lines in ordinary three-space it is quadratic. The single germ in the lower bound has an optical match through each finite order. This settles the finite-order part of the optical characterization question. A characterization of exactly realizable germs remains open. The coefficient \(41\) in the construction serves to keep every flight positive and of unit length.
+
+\section{A local change at an impact}
+At a reference impact put the origin at the hit and let \(v\) be the incident unit direction. Use the screen \(E=v^\perp\). Let \(n\) be a unit normal of the tangent mirror plane \(H=n^\perp\), with \(c=v\cdot n\ne0\). Reflection in \(H\) is the orthogonal map \(R\). Identify the outgoing screen \((Rv)^\perp\) with \(E\) by \(R\), transporting its orthonormal frame. In these two screen charts the flat reflection has coordinate map \(\id\). The projection to the tangent plane along the incident direction is the isomorphism
+\[
+             L:E\longrightarrow H,\qquad Lq=q-v(n\cdot q)/c .
+\]
+Write \(O_s\) for terms of total order at least \(s\) in \((q,p)\). For a mirror given by \(a+f(a)n\), \(a\in H\), require \(f(0)=0\) and \(\dd f(0)=0\).
+
+\begin{lemma}\label{lem:kick}
+If \(h_s\) is homogeneous of degree \(s\ge2\) on \(H\), changing the graph from \(f\) to \(f+h_s\) changes the reflected coordinates by
+\[
+          \Delta Q=O_s,\qquad
+          \Delta P=2c\,\nabla_q(h_s\circ L)(q)+O_s .
+\]
+In particular the derivative of a reflection in transported frames is
+\[
+        V(S)=\begin{pmatrix}I&0\\S&I\end{pmatrix},\qquad
+        S=2c\,L^{\mathsf T}(\nabla^2f(0))L.
+\]
+Every real symmetric \(S\) can be assigned at that impact.
+\end{lemma}
+\begin{proof}
+The incident unit direction is \(b=v\sqrt{1-|p|^2}+p\). Write its intersection with the mirror as \(x=q+\tau b\), with \(q\in E\). The equation \(n\cdot x=f(\pi_H x)\), where \(\pi_H\) is orthogonal projection, has derivative \(c\) in \(\tau\) at the origin. It gives \(\tau=-(n\cdot q)/c+O_2\) and \(a=\pi_H x=Lq+O_2\). Changing \(f\) by \(h_s\) changes both \(\tau\) and \(a\) by \(O_s\). Put \(\xi=\nabla h_s(Lq)\in H\). The unnormalized normal \(N=n-\nabla f(a)\) changes by \(-\xi+O_s\).
+
+Differentiate \(b-2(b\cdot N)N/(N\cdot N)\) in the normal at \((b,N)=(v,n)\). Before frame identification the change is \(2((v\cdot\xi)n+c\xi)+O_s\). Applying \(R\) gives \(2(c\xi-(v\cdot\xi)n)+O_s\). Its scalar product with \(e\in E\) equals \(2c\langle\xi,Le\rangle+O_s\), which is the claimed momentum change. The perturbed intersection moves by \(O_s\). Projecting its outgoing line to the outgoing screen introduces an additional direction change of order \(s-1\) multiplied by a distance of size \(O(|q|+|p|)\), hence another \(O_s\) term. This proves the position formula. Applying the result for \(s=2\) at the flat mirror computes the full derivative. The isomorphism \(L\) and \(c\ne0\) give the last assertion.
+\end{proof}
+
+Between parallel screens orthogonal to a flight of length one the map is
+\[
+       (q,p)\longmapsto(q+p/\sqrt{1-|p|^2},p).
+\]
+Its derivative is \(U(I)\), where \(U(T)=\left(\begin{smallmatrix}I&T\\0&I\end{smallmatrix}\right)\) for a symmetric matrix \(T\). These formulas apply to every segment because the frame is parallel along a segment and is reflected at each impact.
+
+\begin{lemma}\label{lem:transfer}
+Along any itinerary of forty-one unit flights and transverse impacts, one can prescribe an arbitrary symplectic derivative between the incoming screens of the first and last vertices by choosing the forty-one intervening reflection curvatures, including the first.
+\end{lemma}
+\begin{proof}
+Write \(U=U(I)\) and \(J=U V(-I)U=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\). Then \(J^4=I\) and \(J V(-T)J^3=U(T)\). Thus \(U(T)\) admits a word with exactly eight copies of \(U\) interleaved with lower shears. So does \(V(S)\), using \(J^4 V(S)\). Adjacent lower shears add and consecutive flights may be separated by \(V(0)\). By the five-factor theorem of Jin, Lin and Xiao \cite{jlx}, every real symplectic matrix is a product of at most five unit upper or lower symplectic shears. Pad to five by identity factors. Hence a word with forty flights and forty-one lower shears, including one at either end, realizes any matrix \(M\). For a desired transfer \(A\), take \(M=U^{-1}A\) and append one positive flight, giving \(UM=A\). Lemma~\ref{lem:kick} supplies each lower shear at its designated impact.
+\end{proof}
+
+\section{Simultaneous interpolation of Hamiltonians}
+Let \(\mathcal T=\{t\in\mathbb Z_{\geq0}^{d}:\sum_i t_i\leq k+1\}\), of size \(B=B_d(k)\), and write \(T_t=\diag(t_1,\dots,t_d)\).
+
+\begin{lemma}\label{lem:span}
+For every \(s\le k+1\), the homogeneous polynomials of degree \(s\) in \((q,p)\) are spanned by the pullbacks \(h(q+T_t p)\), where \(t\in\mathcal T\) and \(h\) ranges over homogeneous polynomials of degree \(s\) on \(\R^d\).
+\end{lemma}
+\begin{proof}
+Fix the coordinatewise total exponents \(\nu_i\) of a monomial in \((q,p)\), so \(|\nu|=s\). Expand \(\prod_i(q_i+t_i p_i)^{\nu_i}\). The coefficient at \(\prod_i q_i^{\nu_i-b_i}p_i^{b_i}\) is \(\prod_i\binom{\nu_i}{b_i}t_i^{b_i}\). The grid \(0\le t_i\le\nu_i\) lies in \(\mathcal T\). On this grid the coefficient matrix is a tensor product of square Vandermonde matrices with invertible diagonal column scalings. Its rows span every monomial of this multidegree. Varying \(\nu\) finishes the proof.
+\end{proof}
+
+We realize any specified jet. Take \(m=41(B+1)+1\) successive vertices along the long way around a regular \(m\)-gon of unit side in a plane containing \(\ell\). As in Figure~\ref{fig:path}, place its omitted side along \(\ell\), directed from the first vertex to the last. Enter the first vertex on the continuation of this side from behind, and leave the last along its forward continuation. The internal flights have length one. At each vertex take \(n\) parallel to the difference of the incoming and outgoing unit vectors. These directions are different, and reflection in \(n^\perp\) sends one to the other transversely. The polygonal itinerary is simple. Each vertex is separated from all nonincident flight segments and from the nonincident entering or leaving half-line. Consequently sufficiently small, pairwise disjoint mirror patches about these vertices realize this itinerary for all nearby incoming rays. Transversality gives unique local hits. Positive distance to the other patches, and the fixed separation of their centers along the path, preserve their order. The external half-lines can be checked on a common bounded ball containing all the patches.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=.95,>=stealth]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (.866,-.5);
+  \coordinate (c) at (1.732,0);
+  \coordinate (d) at (1.732,1);
+  \coordinate (e) at (.866,1.5);
+  \coordinate (f) at (0,1);
+  \draw[dashed] (a) -- (f);
+  \draw[->] (0,-.95) -- (a);
+  \draw[->] (f) -- (0,2);
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+  \draw[->] (c) -- (d);
+  \draw[->] (d) -- (e);
+  \draw[->] (e) -- (f);
+  \foreach \v in {a,b,c,d,e,f} \fill (\v) circle[radius=1.5pt];
+  \node[left] at (a) {first};
+  \node[left] at (f) {last};
+  \node[right] at (1.85,.5) {unit flights};
+\end{tikzpicture}
+\caption{The reference itinerary, illustrated with six vertices. The entering and leaving half-lines are on the same oriented line. The open dashed segment is skipped.}
+\label{fig:path}
+\end{figure}
+
+Use the transported frames of Section 2. Assign cumulative incoming linear transfers \(U(T_t)\) at vertices \(41j\), \(1\le j\le B\), in an arbitrary ordering of \(\mathcal T\), numbering vertices from zero. Assign the desired derivative at vertex \(41(B+1)\), with a flat final reflection. The initial and final screens are through different points of the same oriented line and their frames may differ. Express the prescribed \emph{whole jet} in these two screen charts first. The screen changes are fixed analytic symplectic maps, so this preserves the class of jets in the theorem. For successive desired cumulative transfers \(A_0,A_1\) use Lemma~\ref{lem:transfer} with \(A=A_1A_0^{-1}\). The assigned quadratic graphs give an analytic map \(F\) with the prescribed first derivative.
+
+For \(3\le s\le k+1\), suppose \(F\) already agrees with the target through degree \(s-2\). Changing a graph by a homogeneous term \(h_s\) at a chosen vertex leaves these orders and every first-order transfer fixed. We compare before and after by composing on the left with \(F^{-1}\). At that vertex let \(D\) be the incoming transfer from the initial screen. In degree \(s-1\), undoing the later part of the itinerary cancels its derivative. Undoing the local reflection multiplies the vertical vector in Lemma~\ref{lem:kick} by \(V(S)^{-1}\), which fixes that vector. Undoing the incoming transport then multiplies it by \(D^{-1}\). With \(\pi_q(q,p)=q\) and \(X_H=(\partial_p H,-\partial_q H)\), the resulting vector field is
+\[
+          X_{-2c\,h_s\circ L\circ\pi_q\circ D}.
+\]
+Here we used \(D^{-1}X_H(Dz)=X_{H\circ D}(z)\) for a linear symplectic \(D\). Corrections from several vertices add in this degree: each relative map starts with the identity and its change starts at degree \(s-1\ge2\). All lower terms already assigned to the graphs are allowed by Lemma~\ref{lem:kick}.
+
+The leading error of \(F^{-1}\circ F_{\rm target}\) is also a Hamiltonian vector field. Indeed the degree \(s-2\) part of the symplectic condition gives \(\dd(\iota_Y\omega)=0\) for its degree \(s-1\) vector term \(Y\). Integrating this homogeneous one-form along radial lines gives the degree \(s\) Hamiltonian \(H(z)=(\iota_Y\omega)_z(z)/s\). The assignments \(D=U(T_t)\) turn \(\pi_qD\) into \(q+T_t p\). At each vertex \(c\ne0\) and \(L\) is an isomorphism, so Lemma~\ref{lem:span} supplies graph coefficients giving exactly \(X_H\). This corrects the full degree \(s-1\) error. Induction ends with polynomial graph patches of degree at most \(k+1\). Shrinking them after the last assignment preserves the simple reference path. This proves the first half of Theorem~\ref{th:width}.
+
+\section{One analytic germ of maximal order of growth}
+The following count uses unrestricted transverse smooth mirror germs. It therefore applies to realizations with the additional positive-flight requirements above.
+
+\begin{lemma}\label{lem:count}
+For any word with \(m\) reflections, the Taylor coefficients of its \(k\)-jet at the vertical line, in fixed rational screen coordinates when the output is vertical, lie in a field of transcendence degree at most \(mB_d(k)\) over \(\Q\).
+\end{lemma}
+\begin{proof}
+Start with the ray from \((q,0)\) in direction \((p,\sqrt{1-|p|^2})\). Its Taylor coefficients are rational. Store one real parameter for the signed flight distance along the reference line from the preceding hit to the next (from the screen for the first hit). This locates the new base point. At that point choose one of the \(d+1\) coordinate axes in which the mirror is a graph over the other Cartesian coordinates. In centered coordinates the height has zero constant and its coefficients through degree \(k+1\) supply \(B_d(k)-1\) further parameters.
+
+The intersection equation on each incoming ray is scalar. Its derivative in the flight parameter at the reference hit is nonzero by transversality. Substitution and coefficient comparison, order by order, determine the intersection jet by field operations from the stored coefficients. Use the unnormalized graph normal in the rational specular formula in Lemma~\ref{lem:kick}. The direction through degree \(k\) uses the graph through degree \(k+1\). This constructs the outgoing jet over the same field, and induction handles the word. The final projection back to the screen divides by the nonzero vertical component. The finite chart choices add no real parameters.
+\end{proof}
+
+Enumerate the multiindices \(\nu\in\mathbb Z_{\ge0}^{2d}\) of total degree at least three in graded lexicographic order, and let \(r_\nu\) be the corresponding distinct primes in increasing order. Set \(z=(q,P)\), \(\nu!=\prod_i\nu_i!\), and define
+\begin{equation}
+ S(q,P)=q\cdot P+
+     \sum_{|\nu|\ge3}\frac{\exp(-\sqrt{r_\nu})}{\nu!}\,z^\nu .
+ \label{eq:explicit}
+\end{equation}
+The tail is bounded absolutely on compact subsets of \(\mathbb C^{2d}\) by \(\exp(\sum_i|z_i|)\). Thus \(S\) is entire. Its mixed Hessian at zero is the identity. The equations
+\[
+                p=\partial_q S(q,P),\qquad Q=\partial_P S(q,P)
+\]
+define a real-analytic germ \(F_*:(q,p)\mapsto(Q,P)\), fixing zero with identity derivative. The identity \(\dd S=p\cdot\dd q+Q\cdot\dd P\) shows that \(F_*\) is symplectic.
+
+The coefficients in the tail of \eqref{eq:explicit} are algebraically independent over \(\Q\). For any finite set of primes their square roots are linearly independent over \(\Q\): the prime square classes are independent by factorization in \(\Q\), and in the resulting multiquadratic extension one may flip the sign of each selected square root separately. Distinct monomials in the exponentials therefore have distinct algebraic exponents. The Lindemann--Weierstrass theorem \cite{lw} makes their exponentials linearly independent over the algebraic numbers. Multiplying each generator by the indicated nonzero rational factor preserves algebraic independence.
+
+Conversely, the \(k\)-jet of \(F_*\) determines every coefficient of \(S\) through degree \(k+1\) by field operations. Invert the coordinate change \((q,p)\mapsto(q,P(q,p))\) through degree \(k\); its derivative is the identity. This gives \(p(q,P)\) and, by substitution, \(Q(q,P)\). Integrate the resulting polynomial one-form \(p\,\dd q+Q\,\dd P\) along radial lines to recover the Taylor polynomial with zero constant. There are \(H_d(k)\) algebraically independent coefficients in it. Lemma~\ref{lem:count} gives \(mB_d(k)\ge H_d(k)\). As \(k\to\infty\),
+\[
+        \frac{H_d(k)}{B_d(k)}
+           \ \sim\ \frac{d!}{(2d)!}\,k^d .
+\]
+The upper bound of Theorem~\ref{th:width} has the same power. A fixed word for the germ would bound every width by its length, which contradicts this divergence.
+
+\begin{corollary}
+Every prescribed finite jet tangent to the identity has both an optically realizable analytic extension and a real-analytic extension of reflection width \(\Theta_d(k^d)\) as the tested order \(k\) increases.
+\end{corollary}
+\begin{proof}
+The upper construction supplies the first extension. For a jet of prescribed order \(a\), retain the mixed generating polynomial through degree \(a+1\) and add the tail in \eqref{eq:explicit} of degrees at least \(a+2\). The same argument recovers at least \(H_d(k)-H_d(a)\) independent coefficients for \(k>a\). The lower bound from those coefficients and the uniform upper bound prove the conclusion.
+\end{proof}
+
+The parameter count also gives an algebraic obstruction at bounded reflection length. In the mixed generating coordinates for \(k\)-jets tangent to the identity, the jets realized by at most \(m\) hits lie in a proper real algebraic subset whenever \(mB_d(k)<H_d(k)\). Indeed, for each fixed list of coordinate-graph choices the recovered coefficients are rational functions of the parameters in Lemma~\ref{lem:count}. To obtain these functions off the fixed-ray locus one can center the output coordinates at the reference output and use the same formal inversion wherever its mixed linear block is invertible. With more output coordinates than parameters there is a nonzero polynomial relation over \(\Q\). Multiply such relations over the finitely many lists and lengths. The mixed coefficients of degrees \(3\) through \(k+1\) are free coordinates, so the resulting zero set is proper. As the allowed reflection count increases, the upper interpolation theorem eventually fills that whole jet space.
+
+\section*{Acknowledgment}
+Zirun Nie requested results on independently posed problems, with a complete derivation and a comparison to the closest earlier theorem. Astra, the GPT-6-family assistant in OpenAI Codex, found the optical question, developed the positive-flight construction and transcendence obstruction, checked the derivations, and prepared the manuscript and companion computations.
+
+\begin{thebibliography}{9}
+\bibitem{bessa} M. Bessa, G. Del Magno, J. Lopes Dias, J. P. Gaiv\~ao and M. J. Torres, \href{https://doi.org/10.1016/j.aim.2024.109592}{Billiards in generic convex bodies have positive topological entropy}, \emph{Adv. Math.} 442 (2024), 109592.
+\bibitem{glu} A. Glutsyuk, \href{https://arxiv.org/abs/2005.02657}{Density of a thin film billiard reflection pseudogroup in a Hamiltonian symplectomorphism pseudogroup}, \emph{Israel J. Math.} 258 (2023), 137--184.
+\bibitem{jlx} P. Jin, Z. Lin and B. Xiao, \href{https://doi.org/10.1016/j.laa.2022.06.009}{Optimal unit triangular factorization of symplectic matrices}, \emph{Linear Algebra Appl.} 650 (2022), 236--247.
+\bibitem{per} R. Perline, Geometry of thin films, \emph{J. Nonlinear Sci.} 29 (2019), 621--642.
+\bibitem{ptt} A. Plakhov, S. Tabachnikov and D. Treschev, \href{https://arxiv.org/abs/1602.07961}{Billiard transformations of parallel flows: a periscope theorem}, \emph{J. Geom. Phys.} 115 (2017), 157--166.
+\bibitem{heid} S. Tabachnikov, Optical transformations of the space of oriented lines, in B. Albach et al., \href{https://arxiv.org/abs/2602.12896}{Open problems in billiards and quantitative symplectic geometry}, arXiv:2602.12896 (2026).
+\bibitem{lw} M. Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/MichelWaldschmidtIntroductionTranscendentalNumbersPart6.pdf}{Early history of transcendental number theory}, CIMPA School, Hanoi (2021), section on the Lindemann--Weierstrass theorem.
+\end{thebibliography}
+\end{document}
