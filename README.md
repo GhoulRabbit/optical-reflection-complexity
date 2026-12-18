@@ -24,7 +24,7 @@ Plakhov, Tabachnikov and Treschev asked the finite-mirror realization question a
 
 The standalone Python companion tests the reflection law using rational jet arithmetic, checks exact interpolation on the simplex of directions, and verifies the positive-flight transfer identities. Independent peer review and Lean formalization are pending. [Verification code](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `8c722fa5432540e2f67cc5d535f6c4f136010413aa424c69404c1e2bda10992d`.
+PDF SHA-256 `9a6fd1a3ec31224b39f3c2f32c21612488d08974a3da0e87baa7be7a8c2d954d`.
 
 ## Citation
 

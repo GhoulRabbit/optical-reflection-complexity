@@ -1,14 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,tikz}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -20,11 +16,18 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\diag}{\operatorname{diag}}
 \hypersetup{pdftitle={The reflection complexity of symplectic jets},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The reflection complexity of symplectic jets\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-10 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 10 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 Every symplectic \(k\)-jet fixing an oriented line in Euclidean \((d+1)\)-space is realized exactly by reflections from \(O_d(k^d)\) distinct analytic mirror patches. The reference ray follows a simple polygonal path with positive unit flights. A single explicit real-analytic symplectic germ needs \(\Omega_d(k^d)\) reflections at every sufficiently high order and has no finite smooth mirror realization. Its mixed generating function is entire. Thus the worst-case reflection count has sharp growth, even among jets tangent to the identity, while optical realizability of a germ is invisible at every fixed order. The upper bound prescribes the first-order transport at a simplex of reflection points and then interpolates the homogeneous Hamiltonian errors there. The lower bound counts the independent coefficients of a specular reflection and uses the Lindemann--Weierstrass theorem.
